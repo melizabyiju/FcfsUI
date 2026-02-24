@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator</title>
+    <meta name="description" content="CPU Scheduling Simulator for FCFS and Non-Preemptive SJF algorithms">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CPU Scheduling Simulator</h1>
+            <p>FCFS & Non-Preemptive SJF</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Add Process</h2>
+                <div class="input-group">
+                    <input type="text" id="processId" placeholder="Process ID (e.g., P1)">
+                    <input type="number" id="arrivalTime" placeholder="Arrival Time" min="0">
+                    <input type="number" id="burstTime" placeholder="Burst Time" min="1">
+                    <button id="addBtn" class="primary-btn">Add Process</button>
+                </div>
+                <div class="error-msg" id="errorMsg"></div>
+            </section>
+
+            <section class="process-list-section">
+                <h2>Process Queue</h2>
+                <div class="table-responsive">
+                    <table id="processQueueTable">
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="processQueueBody">
+                            <!-- Processes dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="simulation-controls">
+                <div class="controls-wrapper">
+                    <div class="algo-selection">
+                        <label for="algorithm">Algorithm:</label>
+                        <select id="algorithm">
+                            <option value="FCFS">First Come First Serve (FCFS)</option>
+                            <option value="SJF">Shortest Job First (SJF) - Non-Preemptive</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="simulateBtn" class="primary-btn">Simulate</button>
+                        <button id="resetBtn" class="danger-btn">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Simulation Results</h2>
+                
+                <div class="gantt-container">
+                    <h3>Gantt Chart</h3>
+                    <div class="gantt-chart" id="ganttChart"></div>
+                </div>
+
+                <div class="table-container table-responsive">
+                    <h3>Results Table</h3>
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Arrival</th>
+                                <th>Burst</th>
+                                <th>Start</th>
+                                <th>Completion</th>
+                                <th>Turnaround</th>
+                                <th>Waiting</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                        </tbody>
+                    </table>
+                    <div class="avg-metrics">
+                        <p>Average Waiting Time: <strong id="avgWaitTime">0.00</strong></p>
+                        <p>Average Turnaround Time: <strong id="avgTurnTime">0.00</strong></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
